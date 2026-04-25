@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealMhanHUB — Pay Bills & Top Up Instantly</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #0f6e56;
+    --green-light: #1D9E75;
+    --green-pale: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --amber: #EF9F27;
+    --amber-pale: #FAEEDA;
+    --amber-dark: #BA7517;
+    --coral: #D85A30;
+    --coral-pale: #FAECE7;
+    --coral-dark: #993C1D;
+    --blue: #185FA5;
+    --blue-pale: #E6F1FB;
+    --blue-dark: #0C447C;
+    --purple: #534AB7;
+    --purple-pale: #EEEDFE;
+    --purple-dark: #3C3489;
+    --ink: #111111;
+    --ink2: #444444;
+    --ink3: #888780;
+    --surface: #f8f7f4;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.09);
+    --border-md: rgba(0,0,0,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===================== NAVIGATION ===================== */
+  .nav {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 23px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--ink2);
+    text-decoration: none;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-ghost {
+    border: 1.5px solid var(--border-md);
+    background: transparent;
+    padding: 9px 20px;
+    border-radius: var(--radius-xs);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    transition: all .2s;
+  }
+  .btn-ghost:hover { background: var(--surface); border-color: var(--border-md); }
+  .btn-nav-primary {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: var(--radius-xs);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .btn-nav-primary:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,110,86,.3); }
+
+  /* ===================== HERO ===================== */
+  .hero-wrap {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(29,158,117,0.06) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(239,159,39,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero {
+    padding: 6rem 2.5rem 5rem;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-pale);
+    color: var(--green);
+    border: 1px solid rgba(29,158,117,.2);
+    border-radius: 99px;
+    padding: 7px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .accent { color: var(--green-light); }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--ink2);
+    line-height: 1.7;
+    margin-bottom: 2.75rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+  .btn-hero {
+    padding: 15px 34px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all .25s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-hero-green {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(15,110,86,.25);
+  }
+  .btn-hero-green:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,110,86,.35); }
+  .btn-hero-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border-md);
+  }
+  .btn-hero-outline:hover { background: var(--surface); transform: translateY(-1px); }
+
+  /* Stats strip */
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+    padding: 1.5rem 3rem;
+    border-right: 1px solid var(--border);
+    flex: 1;
+    min-width: 140px;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .stat-label { font-size: 13px; color: var(--ink3); margin-top: 3px; }
+
+  /* ===================== SECTIONS ===================== */
+  .section { padding: 5rem 2.5rem; max-width: 1140px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--green-light);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--ink2);
+    margin-top: 12px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* ===================== SERVICE GRID ===================== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.1rem 1.4rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all .3s cubic-bezier(.34,1.2,.64,1);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .3s;
+    border-radius: var(--radius);
+  }
+  .service-card.green::after  { background: radial-gradient(circle at 50% 0%, rgba(29,158,117,.07) 0%, transparent 70%); }
+  .service-card.amber::after  { background: radial-gradient(circle at 50% 0%, rgba(239,159,39,.07) 0%, transparent 70%); }
+  .service-card.coral::after  { background: radial-gradient(circle at 50% 0%, rgba(216,90,48,.07) 0%, transparent 70%); }
+  .service-card.blue::after   { background: radial-gradient(circle at 50% 0%, rgba(24,95,165,.07) 0%, transparent 70%); }
+  .service-card.purple::after { background: radial-gradient(circle at 50% 0%, rgba(83,74,183,.07) 0%, transparent 70%); }
+  .service-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow-md); }
+  .service-card:hover::after { opacity: 1; }
+  .service-card:active { transform: scale(0.97); }
+  .service-card.selected-card { border-color: var(--green-light); box-shadow: 0 0 0 3px rgba(29,158,117,.15); }
+
+  .service-icon {
+    width: 54px; height: 54px;
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 24px;
+    transition: transform .3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.1); }
+  .service-icon.green  { background: var(--green-pale); }
+  .service-icon.amber  { background: var(--amber-pale); }
+  .service-icon.coral  { background: var(--coral-pale); }
+  .service-icon.blue   { background: var(--blue-pale); }
+  .service-icon.purple { background: var(--purple-pale); }
+  .service-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .service-desc { font-size: 11px; color: var(--ink3); line-height: 1.4; }
+
+  /* ===================== PAYMENT FORM ===================== */
+  .pay-form-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s cubic-bezier(.4,0,.2,1), padding .3s, margin .3s, opacity .3s;
+    opacity: 0;
+    margin-top: 0;
+  }
+  .pay-form-section.active {
+    max-height: 1000px;
+    padding: 2.5rem;
+    margin-top: 24px;
+    opacity: 1;
+  }
+  .form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .form-sub { font-size: 14px; color: var(--ink3); }
+  .close-form-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    color: var(--ink2);
+    transition: all .2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .close-form-btn:hover { background: var(--border); color: var(--ink); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .form-group input,
+  .form-group select {
+    border: 1.5px solid var(--border-md);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    background: var(--surface);
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    color: var(--ink);
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--green-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29,158,117,.1);
+  }
+  .form-group input::placeholder { color: var(--ink3); }
+
+  /* Plan grid */
+  .plan-label { font-size: 13px; font-weight: 600; color: var(--ink2); margin-bottom: 10px; }
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .plan-btn {
+    border: 1.5px solid var(--border-md);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    background: var(--surface);
+    user-select: none;
+  }
+  .plan-btn:hover { border-color: var(--green-mid); background: rgba(225,245,238,.5); }
+  .plan-btn.selected { border-color: var(--green-light); background: var(--green-pale); box-shadow: 0 0 0 2px rgba(29,158,117,.15); }
+  .plan-amount { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .plan-detail { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+
+  /* Summary box */
+  .payment-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .payment-summary.show { display: block; }
+  .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); padding: 4px 0; }
+  .summary-total { font-weight: 700; color: var(--ink); font-size: 15px; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; }
+
+  /* Pay button */
+  .pay-btn {
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 17px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all .25s;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+  }
+  .pay-btn:hover:not(:disabled) { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,110,86,.3); }
+  .pay-btn:active:not(:disabled) { transform: scale(0.98); }
+  .pay-btn:disabled { opacity: .55; cursor: not-allowed; }
+  .pay-btn .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pay-btn.loading .spinner { display: block; }
+  .pay-btn.loading .btn-text { opacity: .7; }
+
+  /* ===================== SUCCESS MODAL ===================== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.show {
+    display: flex;
+    animation: fadeIn .25s ease;
+  }
+  @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+  .modal {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,.2);
+    animation: popIn .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn { from {transform:scale(.85); opacity:0} to {transform:scale(1);opacity:1} }
+  .modal-icon {
+    width: 80px; height: 80px;
+    background: var(--green-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 36px;
+  }
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .modal-sub { color: var(--ink2); font-size: 15px; line-height: 1.6; margin-bottom: 1.5rem; }
+  .modal-ref {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 10px 16px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink3);
+    margin-bottom: 2rem;
+    letter-spacing: .05em;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .btn-modal-primary {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .btn-modal-primary:hover { background: var(--green-light); }
+  .btn-modal-ghost {
+    background: transparent;
+    color: var(--ink2);
+    border: 1.5px solid var(--border-md);
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .btn-modal-ghost:hover { background: var(--surface); }
+
+  /* ===================== HOW IT WORKS ===================== */
+  .how-wrap {
+    background: var(--ink);
+    padding: 5rem 2.5rem;
+  }
+  .how-inner { max-width: 1140px; margin: 0 auto; }
+  .how-inner .section-tag { color: var(--green-mid); }
+  .how-inner .section-title { color: #fff; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px; margin-top: 3rem; }
+  .step {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--radius);
+    padding: 2.25rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green-mid);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .step:hover::before { opacity: 1; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(255,255,255,.07);
+    display: block;
+    margin-bottom: 1rem;
+    line-height: 1;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,.15);
+  }
+  .step-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .step h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #fff; }
+  .step p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+  /* ===================== FEATURES ===================== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    transition: all .3s;
+  }
+  .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .feature-icon {
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+  .feature-card p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+  /* ===================== TESTIMONIALS ===================== */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+  .stars { color: var(--amber); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 15px; color: var(--ink2); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .author-handle { font-size: 12px; color: var(--ink3); }
+
+  /* ===================== CTA SECTION ===================== */
+  .cta-section {
+    background: var(--green);
+    padding: 5rem 2.5rem;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+  .cta-section p { font-size: 17px; color: rgba(255,255,255,.75); margin-bottom: 2.5rem; }
+  .cta-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .cta-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 18px;
+    border-radius: var(--radius-xs);
+    border: none;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,.5); }
+  .cta-input:focus { background: rgba(255,255,255,.2); }
+  .btn-cta {
+    background: #fff;
+    color: var(--green);
+    border: none;
+    border-radius: var(--radius-xs);
+    padding: 14px 26px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+  /* ===================== FOOTER ===================== */
+  .footer {
+    background: #0d0d0d;
+    padding: 4rem 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .footer-logo-mark {
+    width: 30px; height: 30px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,.4); line-height: 1.7; max-width: 240px; margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all .2s;
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: rgba(255,255,255,.3);
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1140px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-top: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom-text { font-size: 13px; color: rgba(255,255,255,.25); }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,.3); text-decoration: none; cursor: pointer; transition: color .2s; }
+  .footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
+
+  /* ===================== TOAST ===================== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 600;
+    transform: translateX(200%);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 320px;
+    box-shadow: var(--shadow-lg);
+  }
+  .toast.show { transform: translateX(0); }
+  .toast-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 4rem 1.25rem 3rem; }
+    .section { padding: 3.5rem 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .stats-strip { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav">
+  <a class="logo" href="#">
+    <div class="logo-mark">S</div>
+    RealMhanHUB
+  </a>
+  <div class="nav-links">
+    <a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a>
+    <a onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How it works</a>
+    <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a>
+    <a onclick="document.getElementById('testimonials').scrollIntoView({behavior:'smooth'})">Reviews</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="showToast('🔐', 'Opening sign in...')">Sign in</button>
+    <button class="btn-nav-primary" onclick="showToast('🎉', 'Welcome! Account created successfully.')">Get started free</button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero-wrap">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Live · Instant Delivery · Zero Downtime
+    </div>
+    <h1>
+      Pay Every Bill<br>
+      <span class="accent">Instantly & Securely</span>
+    </h1>
+    <p class="hero-desc">
+      Airtime, data bundles, electricity tokens, cable subscriptions and 100+ more services — all in one place with guaranteed instant delivery.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-hero btn-hero-green" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        Start paying now
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-hero btn-hero-outline" onclick="showToast('▶️', 'Demo video coming soon!')">
+        Watch demo
+      </button>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">2M+</div>
+      <div class="stat-label">Transactions monthly</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">99.9%</div>
+      <div class="stat-label">Uptime guarantee</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">&lt;5s</div>
+      <div class="stat-label">Average delivery</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Billers supported</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₦0</div>
+      <div class="stat-label">Hidden charges</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SERVICES ==================== -->
+<div class="section" id="services">
+  <div class="section-header">
+    <span class="section-tag">All services</span>
+    <div class="section-title">Everything you need, in one place</div>
+    <p class="section-sub">Click any service to get started. All transactions are processed in real-time.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card green" onclick="showForm('airtime')" id="card-airtime">
+      <div class="service-icon green">📱</div>
+      <div class="service-name">Buy Airtime</div>
+      <div class="service-desc">MTN, Airtel, Glo, 9mobile</div>
+    </div>
+    <div class="service-card blue" onclick="showForm('data')" id="card-data">
+      <div class="service-icon blue">📶</div>
+      <div class="service-name">Data Bundles</div>
+      <div class="service-desc">All networks & plans</div>
+    </div>
+    <div class="service-card amber" onclick="showForm('electricity')" id="card-electricity">
+      <div class="service-icon amber">⚡</div>
+      <div class="service-name">Electricity</div>
+      <div class="service-desc">Prepaid & postpaid meters</div>
+    </div>
+    <div class="service-card purple" onclick="showForm('cable')" id="card-cable">
+      <div class="service-icon purple">📺</div>
+      <div class="service-name">Cable TV</div>
+      <div class="service-desc">DStv, GOtv, Startimes</div>
+    </div>
+    <div class="service-card coral" onclick="showForm('internet')" id="card-internet">
+      <div class="service-icon coral">🌐</div>
+      <div class="service-name">Internet</div>
+      <div class="service-desc">Broadband & fibre</div>
+    </div>
+    <div class="service-card green" onclick="showForm('water')" id="card-water">
+      <div class="service-icon green">💧</div>
+      <div class="service-name">Water Bills</div>
+      <div class="service-desc">State water boards</div>
+    </div>
+    <div class="service-card amber" onclick="showForm('education')" id="card-education">
+      <div class="service-icon amber">🎓</div>
+      <div class="service-name">Education</div>
+      <div class="service-desc">WAEC, JAMB, NECO</div>
+    </div>
+    <div class="service-card blue" onclick="showForm('betting')" id="card-betting">
+      <div class="service-icon blue">🎯</div>
+      <div class="service-name">Betting Wallet</div>
+      <div class="service-desc">Bet9ja, Sportybet & more</div>
+    </div>
+    <div class="service-card purple" onclick="showForm('insurance')" id="card-insurance">
+      <div class="service-icon purple">🛡️</div>
+      <div class="service-name">Insurance</div>
+      <div class="service-desc">Motor, health & life</div>
+    </div>
+    <div class="service-card coral" onclick="showForm('government')" id="card-government">
+      <div class="service-icon coral">🏛️</div>
+      <div class="service-name">Govt. Payments</div>
+      <div class="service-desc">LGA, taxes & levies</div>
+    </div>
+    <div class="service-card green" onclick="showForm('toll')" id="card-toll">
+      <div class="service-icon green">🚗</div>
+      <div class="service-name">Toll Recharge</div>
+      <div class="service-desc">E-tag top-up</div>
+    </div>
+    <div class="service-card amber" onclick="showForm('giftcard')" id="card-giftcard">
+      <div class="service-icon amber">🎁</div>
+      <div class="service-name">Gift Cards</div>
+      <div class="service-desc">Amazon, iTunes & more</div>
+    </div>
+  </div>
+
+  <!-- DYNAMIC PAYMENT FORM -->
+  <div class="pay-form-section" id="payForm">
+    <div id="formContent"></div>
+  </div>
+</div>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<div class="how-wrap" id="how-it-works">
+  <div class="how-inner">
+    <div class="section-header">
+      <span class="section-tag">How it works</span>
+      <div class="section-title" style="color:#fff">Pay in three simple steps</div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <span class="step-icon">🔍</span>
+        <h3>Choose a service</h3>
+        <p>Pick from airtime, data, electricity, cable TV or any of our 150+ supported services and billers.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <span class="step-icon">📝</span>
+        <h3>Enter your details</h3>
+        <p>Fill in the phone number, meter number, smart card number, or account number for your chosen service.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <span class="step-icon">✅</span>
+        <h3>Confirm & get delivered</h3>
+        <p>Review your order, confirm payment and receive your airtime, token, or subscription in under 5 seconds.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FEATURES ==================== -->
+<div class="section" id="features">
+  <div class="section-header">
+    <span class="section-tag">Why SwiftPay</span>
+    <div class="section-title">Built for speed and trust</div>
+    <p class="section-sub">We obsess over reliability so you never have to worry about a failed transaction.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Delivery</h3>
+      <p>All transactions are processed in real-time — airtime, data, and electricity tokens delivered in under 5 seconds, guaranteed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Bank-Grade Security</h3>
+      <p>256-bit TLS encryption, PCI-DSS compliance, and 2-factor authentication ensure every transaction is fully secured.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3>Auto-Retry & Refunds</h3>
+      <p>Failed transactions are automatically retried up to 3 times. If still unsuccessful, you get a full refund within 24 hours.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Full Transaction History</h3>
+      <p>Complete audit trail of all payments with downloadable receipts, email notifications, and export to PDF or CSV.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>Scheduled Payments</h3>
+      <p>Set up recurring auto-payments for your subscriptions — never miss a cable renewal, data top-up, or electricity recharge again.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <h3>Pay for Others</h3>
+      <p>Easily top up for family and friends using saved beneficiaries. Send airtime and data across the country in seconds.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<div class="section" id="testimonials" style="background: var(--card); max-width:100%; padding: 5rem 2.5rem;">
+  <div style="max-width: 1140px; margin: 0 auto;">
+    <div class="section-header">
+      <span class="section-tag">What users say</span>
+      <div class="section-title">Loved by thousands of Nigerians</div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I've been using RealMhanHUB for 6 months now. Never had a failed transaction. My DSTV auto-renews every month without me lifting a finger."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AO</div>
+          <div>
+            <div class="author-name">Adaeze Okonkwo</div>
+            <div class="author-handle">Abuja · Business Owner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Bought electricity token at midnight when NEPA took light. Token came in 3 seconds! RealMhanHUB is genuinely the fastest I've used."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">BM</div>
+          <div>
+            <div class="author-name">Babatunde Makinde</div>
+            <div class="author-handle">Abuja · Civil Servant</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The interface is very clean and simple. Even my mum who is not tech-savvy uses it to buy airtime for herself. Excellent service!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CI</div>
+          <div>
+            <div class="author-name">Chisom Igwe</div>
+            <div class="author-handle">Enugu · Teacher</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CTA ==================== -->
+<div class="cta-section">
+  <h2>Start Paying Smarter Today</h2>
+  <p>Join over 500,000 Nigerians who trust RealMhanHUB for their everyday payments.</p>
+  <div class="cta-inputs">
+    <input type="email" class="cta-input" placeholder="Enter your email address">
+    <button class="btn-cta" onclick="showToast('🎉', 'You\'re on the list! Check your email.')">Get started free</button>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-mark" style="color:#fff;">S</div>
+        SwiftPay
+      </div>
+      <p class="footer-tagline">Fast, secure utility payments and top-ups for modern Nigeria. Available 24/7.</p>
+      <div class="footer-socials">
+        <a class="social-btn" title="Twitter">𝕏</a>
+        <a class="social-btn" title="Instagram">📷</a>
+        <a class="social-btn" title="Facebook">f</a>
+        <a class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a>Buy Airtime</a>
+      <a>Data Bundles</a>
+      <a>Electricity</a>
+      <a>Cable TV</a>
+      <a>Internet Bills</a>
+      <a>Water Bills</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a>About Us</a>
+      <a>Careers</a>
+      <a>Blog</a>
+      <a>Press Kit</a>
+      <a>Partnerships</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a>Help Center</a>
+      <a>Contact Us</a>
+      <a>API Documentation</a>
+      <a>System Status</a>
+      <a>Report an Issue</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2026 RealMhanHUB Technologies Ltd. RC 1234567. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a>Privacy Policy</a>
+      <a>Terms of Service</a>
+      <a>Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-backdrop" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">✓</div>
+    <div class="modal-title" id="modalTitle">Payment Successful!</div>
+    <p class="modal-sub" id="modalSub">Your transaction has been processed and delivered instantly.</p>
+    <div class="modal-ref" id="modalRef">TXN REF: SP-2026-XXXXXXXX</div>
+    <div class="modal-actions">
+      <button class="btn-modal-ghost" onclick="closeModal()">Close</button>
+      <button class="btn-modal-primary" onclick="showToast('📄', 'Receipt downloaded!'); closeModal()">Download Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Notification message</span>
+</div>
+
+<script>
+/* =============================================
+   SWIFTPAY — COMPLETE JAVASCRIPT
+   ============================================= */
+
+let currentService = '';
+let selectedPlanValue = '';
+
+/* ---------- SERVICE FORM DEFINITIONS ---------- */
+const services = {
+  airtime: {
+    title: 'Buy Airtime',
+    sub: 'Instantly credited to any Nigerian mobile number',
+    successTitle: 'Airtime Delivered!',
+    successSub: 'Airtime has been credited instantly to the number provided.',
+    renderForm() {
+      return `
+        <div class="form-row">
+          <div class="form-group">
+            <label>Network Provider</label>
+            <select id="f-network">
+              <option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="e.g. 08012345678" maxlength="11">
+          </div>
+        </div>
+        <div class="plan-label">Quick Amounts</div>
+        <div class="plan-grid">
+          ${[50,100,200,500,1000,2000,5000].map(a =>
+            `<div class="plan-btn" onclick="selectPlan(this, '${a}', '₦${a.toLocaleString()}')">
+              <div class="plan-amount">₦${a >= 1000 ? (a/1000)+'k' : a}</div>
+            </div>`
+          ).join('')}
+        </div>
+        <div class="form-group" style="margin-bottom:16px">
+          <label>Custom Amount (₦)</label>
+          <input type="number" id="f-amount" placeholder="Or enter any amount" min="50" oninput="clearPlanSel(); updateSummary()">
+        </div>
+      `;
+    }
+  },
+  data: {
+    title: 'Buy Data Bundle',
+    sub: 'High-speed internet for all Nigerian networks',
+    successTitle: 'Data Bundle Activated!',
+    successSub: 'Your data bundle is now active. Check your balance to confirm.',
+    renderForm() {
+      return `
+        <div class="form-row">
+          <div class="form-group">
+            <label>Network</label>
+            <select id="f-network" onchange="updateDataPlans()">
+              <option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="e.g. 08012345678" maxlength="11">
+          </div>
+        </div>
+        <div class="plan-label">Select Bundle</div>
+        <div class="plan-grid" id="dataPlans">
+          ${[['500MB','₦200','30 days'],['1GB','₦350','30 days'],['2GB','₦600','30 days'],['5GB','₦1,500','30 days'],['10GB','₦2,500','30 days'],['20GB','₦4,500','30 days'],['50GB','₦9,500','30 days'],['Unlimited','₦15,000','30 days']].map(([d,p,v]) =>
+            `<div class="plan-btn" onclick="selectPlan(this, '${p}', '${d} — ${p}')">
+              <div class="plan-amount">${d}</div>
+              <div class="plan-detail">${p} · ${v}</div>
+            </div>`
+          ).join('')}
+        </div>
+      `;
+    }
+  },
+  electricity: {
+    title: 'Pay Electricity Bill',
+    sub: 'Prepaid token & postpaid bill payment — all DISCOs',
+    successTitle: 'Token Generated!',
+    successSub: 'Your electricity token has been sent to your phone number and email address.',
+    renderForm() {
+      return `
+        <div class="form-row">
+          <div class="form-group">
+            <label>Distribution Company (DISCO)</label>
+            <select id="f-disco">
+              <option>EKEDC — Eko Electric</option>
+              <option>IKEDC — Ikeja Electric</option>
+              <option>AEDC — Abuja Electric</option>
+              <option>PHED — Port Harcourt Electric</option>
+              <option>IBEDC — Ibadan Electric</option>
+              <option>KEDCO — Kano Electric</option>
+              <option>EEDC — Enugu Electric</option>
+              <option>BEDC — Benin Electric</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Meter Type</label>
+            <select id="f-metertype">
+              <option>Prepaid</option><option>Postpaid</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Meter Number</label>
+            <input type="text" id="f-meter" placeholder="Enter 11-digit meter number" maxlength="13">
+          </div>
+          <div class="form-group">
+            <label>Phone Number (for token delivery)</label>
+            <input type="tel" id="f-phone" placeholder="e.g. 08012345678" maxlength="11">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px">
+          <label>Amount to Recharge (₦)</label>
+          <input type="number" id="f-amount" placeholder="Minimum ₦1,000" min="1000" oninput="updateSummary()">
+        </div>
+        <div class="plan-label">Quick Amounts</div>
+        <div class="plan-grid">
+          ${[1000,2000,5000,10000,20000].map(a =>
+            `<div class="plan-btn" onclick="selectPlan(this, '${a}', '₦${a.toLocaleString()}')">
+              <div class="plan-amount">₦${a >= 1000 ? (a/1000)+'k' : a}</div>
+            </div>`
+          ).join('')}
+        </div>
+      `;
+    }
+  },
+  cable: {
+    title: 'Cable TV Subscription',
+    sub: 'DStv, GOtv, Startimes — instant activation',
+    successTitle: 'Subscription Renewed!',
+    successSub: 'Your cable TV subscription is now active. Enjoy your channels!',
+    renderForm() {
+      const dstvPackages = [['Padi','₦2,150'],['Yanga','₦2,950'],['Confam','₦5,300'],['Compact','₦9,000'],['Compact+','₦14,250'],['Premium','₦29,500']];
+      return `
+        <div class="form-row">
+          <div class="form-group">
+            <label>Provider</label>
+            <select id="f-provider" onchange="updateCablePlans()">
+              <option>DStv</option><option>GOtv</option><option>Startimes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Smart Card / IUC Number</label>
+            <input type="text" id="f-smartcard" placeholder="Enter card number">
+          </div>
+        </div>
+        <div class="plan-label">Select Package</div>
+        <div class="plan-grid" id="cablePlans">
+          ${dstvPackages.map(([n,p]) =>
+            `<div class="plan-btn" onclick="selectPlan(this, '${p}', '${n} — ${p}/mo')">
+              <div class="plan-amount" style="font-size:13px">${n}</div>
+              <div class="plan-detail">${p}/mo</div>
+            </div>`
+          ).join('')}
+        </div>
+      `;
+    }
+  },
+  internet: {
+    title: 'Internet Subscription',
+    sub: 'Broadband, fibre & wireless internet top-ups',
+    successTitle: 'Internet Renewed!',
+    successSub: 'Your internet subscription has been renewed and is now active.',
+    renderForm() {
+      return `
+        <div class="form-row">
+          <div class="form-group">
+            <label>Internet Provider</label>
+            <select id="f-provider">
+              <option>Spectranet</option><option>Swift Networks</option><option>iPNX</option>
+              <option>MTN Fibre</option><option>Smile Communications</option><option>Tizeti</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Account / Device Number</label>
+            <input type="text" id="f-account" placeholder="Enter account number">
+          </div>
+        </div>
+        <div class="plan-label">Select Plan</div>
+        <div class="plan-grid">
+          ${[['10GB','₦3,000','30d'],['30GB','₦6,500','30d'],['60GB','₦11,000','30d'],['Unlim 5M','₦15,000','30d'],['Unlim 10M','₦22,000','30d'],['Unlim 20M','₦38,000','30d']].map(([d,p,v]) =>
+            `<div class="plan-btn" onclick="selectPlan(this, '${p}', '${d} — ${p}')">
+              <div class="plan-amount" style="font-size:12px">${d}</div>
+              <div class="plan-detail">${p}/${v}</div>
+            </div>`
+          ).join('')}
+        </div>
+      `;
+    }
+  },
+  water: {
+    title: 'Water Bill Payment',
+    sub: 'State water board bill payments',
+    successTitle: 'Water Bill Paid!',
+    successSub: 'Your water bill payment has been processed successfully.',
+    renderForm: () => genericForm('Water Board', 'Account Number', 'Amount (₦)', ['Lagos Water Corp.','Abuja Water Board','Rivers SPDC','Kano Water Board'])
+  },
+  education: {
+    title: 'Education Payment',
+    sub: 'WAEC, JAMB, NECO result checkers, registration & more',
+    successTitle: 'Payment Successful!',
+    successSub: 'Your educational payment has been processed. Check your email for PIN/token.',
+    renderForm: () => genericForm('Exam Body', 'Candidate Number / Registration No.', 'Amount (₦)', ['WAEC Result Checker','JAMB UTME','JAMB Direct Entry','NECO Result Checker','NABTEB','GCE'])
+  },
+  betting: {
+    title: 'Betting Wallet Top-Up',
+    sub: 'Fund your sports betting account instantly',
+    successTitle: 'Wallet Funded!',
+    successSub: 'Your betting wallet has been credited. Log in to start playing.',
+    renderForm: () => genericForm('Betting Platform', 'User ID / Registered Phone', 'Amount to Deposit (₦)', ['Bet9ja','Sportybet','1xBet','BetKing','NairaBet','Bangbet','Parimatch'])
+  },
+  insurance: {
+    title: 'Insurance Premium',
+    sub: 'Motor, health & life insurance premium payments',
+    successTitle: 'Premium Paid!',
+    successSub: 'Your insurance premium has been paid and your policy is now up to date.',
+    renderForm: () => genericForm('Insurance Company', 'Policy Number', 'Premium Amount (₦)', ['AIICO Insurance','Leadway Assurance','AXA Mansard','NEM Insurance','Mutual Benefits'])
+  },
+  government: {
+    title: 'Government Payments',
+    sub: 'LGA fees, state taxes, levies & government charges',
+    successTitle: 'Payment Submitted!',
+    successSub: 'Your government payment has been processed. Keep your receipt for records.',
+    renderForm: () => genericForm('Government Agency', 'Reference / Assessment Number', 'Amount (₦)', ['FCT-IRS (Abuja)','LIRS (Lagos)','KIRS (Kano)','Rivers IRS','Ogun IRS','LGA Development Levy'])
+  },
+  toll: {
+    title: 'E-Toll Tag Recharge',
+    sub: 'Top up your electronic toll tag / e-tag',
+    successTitle: 'Tag Recharged!',
+    successSub: 'Your e-toll tag has been successfully recharged.',
+    renderForm: () => genericForm('Toll Authority', 'Tag Number / Plate Number', 'Amount to Top Up (₦)', ['Lekki-Epe Expressway','Abuja-Kaduna Toll','Lagos-Ibadan Expressway','Third Mainland Bridge'])
+  },
+  giftcard: {
+    title: 'Gift Card Purchase',
+    sub: 'Amazon, iTunes, Google Play, Steam & more',
+    successTitle: 'Gift Card Ready!',
+    successSub: 'Your gift card code has been sent to your email address.',
+    renderForm: () => genericForm('Card Brand', 'Recipient Email Address', 'Card Value (₦)', ['Amazon Gift Card','Apple iTunes','Google Play','Steam Wallet','Netflix','Spotify','Xbox Live'])
+  }
+};
+
+function genericForm(label1, label2, amountLabel, options) {
+  return `
+    <div class="form-row">
+      <div class="form-group">
+        <label>${label1}</label>
+        <select id="f-provider">
+          ${options.map(o => `<option>${o}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${label2}</label>
+        <input type="text" id="f-ref" placeholder="Enter details">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>${amountLabel}</label>
+      <input type="number" id="f-amount" placeholder="Enter amount" min="100" oninput="updateSummary()">
+    </div>
+  `;
+}
+
+/* ---------- SHOW FORM ---------- */
+function showForm(type) {
+  // Deselect all cards
+  document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected-card'));
+  document.getElementById('card-' + type)?.classList.add('selected-card');
+
+  currentService = type;
+  selectedPlanValue = '';
+  const svc = services[type];
+  const container = document.getElementById('payForm');
+  const content = document.getElementById('formContent');
+
+  content.innerHTML = `
+    <div class="form-header">
+      <div>
+        <div class="form-title">${svc.title}</div>
+        <div class="form-sub">${svc.sub}</div>
+      </div>
+      <button class="close-form-btn" onclick="closeForm()">✕ Close</button>
+    </div>
+    <div id="dynForm">${svc.renderForm()}</div>
+    <div class="payment-summary" id="paymentSummary">
+      <div class="summary-row"><span>Service</span><span id="sum-service">${svc.title}</span></div>
+      <div class="summary-row"><span>Transaction fee</span><span>₦0.00</span></div>
+      <div class="summary-row summary-total"><span>Total</span><span id="sum-total">₦0.00</span></div>
+    </div>
+    <button class="pay-btn" id="payBtn" onclick="processPayment()">
+      <div class="spinner"></div>
+      <span class="btn-text">Proceed to Pay →</span>
+    </button>
+  `;
+
+  container.classList.add('active');
+  setTimeout(() => container.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+}
+
+function closeForm() {
+  document.getElementById('payForm').classList.remove('active');
+  document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected-card'));
+}
+
+/* ---------- PLAN SELECTION ---------- */
+function selectPlan(el, value, label) {
+  document.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlanValue = value;
+
+  const amountInput = document.getElementById('f-amount');
+  if (amountInput) {
+    const numVal = value.replace(/[₦,]/g, '');
+    if (!isNaN(numVal)) amountInput.value = numVal;
+  }
+  updateSummary();
+}
+
+function clearPlanSel() {
+  document.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('selected'));
+  selectedPlanValue = '';
+}
+
+function updateSummary() {
+  const amountInput = document.getElementById('f-amount');
+  const val = amountInput ? parseFloat(amountInput.value) : 0;
+  const summary = document.getElementById('paymentSummary');
+  const sumTotal = document.getElementById('sum-total');
+  if (!summary) return;
+  if (val > 0) {
+    summary.classList.add('show');
+    sumTotal.textContent = '₦' + val.toLocaleString('en-NG', { minimumFractionDigits: 2 });
+  } else {
+    summary.classList.remove('show');
+  }
+}
+
+/* ---------- CABLE & DATA PLAN UPDATES ---------- */
+function updateCablePlans() {
+  const provider = document.getElementById('f-provider')?.value;
+  const plans = {
+    'DStv': [['Padi','₦2,150'],['Yanga','₦2,950'],['Confam','₦5,300'],['Compact','₦9,000'],['Compact+','₦14,250'],['Premium','₦29,500']],
+    'GOtv': [['Smallie','₦900'],['Jinja','₦1,900'],['Jolli','₦2,850'],['Max','₦4,150'],['Supa','₦6,400']],
+    'Startimes': [['Nova','₦900'],['Basic','₦1,850'],['Smart','₦2,600'],['Classic','₦3,300'],['Super','₦5,300']]
+  };
+  const grid = document.getElementById('cablePlans');
+  if (!grid || !plans[provider]) return;
+  grid.innerHTML = (plans[provider] || []).map(([n,p]) =>
+    `<div class="plan-btn" onclick="selectPlan(this, '${p}', '${n} — ${p}/mo')">
+      <div class="plan-amount" style="font-size:13px">${n}</div>
+      <div class="plan-detail">${p}/mo</div>
+    </div>`
+  ).join('');
+  selectedPlanValue = '';
+  document.getElementById('paymentSummary')?.classList.remove('show');
+}
+
+/* ---------- PROCESS PAYMENT ---------- */
+function processPayment() {
+  const btn = document.getElementById('payBtn');
+  const svc = services[currentService];
+
+  // Basic validation
+  const phoneEl = document.getElementById('f-phone');
+  if (phoneEl && phoneEl.value.length < 10) {
+    showToast('⚠️', 'Please enter a valid phone number.');
+    phoneEl.focus();
+    return;
+  }
+
+  const amountEl = document.getElementById('f-amount');
+  const hasAmount = amountEl && parseFloat(amountEl.value) > 0;
+  const hasSelectedPlan = selectedPlanValue !== '';
+  if (amountEl && !hasAmount && !hasSelectedPlan) {
+    showToast('⚠️', 'Please select a plan or enter an amount.');
+    amountEl.focus();
+    return;
+  }
+
+  // Start loading
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.querySelector('.btn-text').textContent = 'Processing...';
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btn.querySelector('.btn-text').textContent = 'Proceed to Pay →';
+
+    // Generate transaction ref
+    const txRef = 'SP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2,5).toUpperCase();
+    document.getElementById('modalTitle').textContent = svc.successTitle;
+    document.getElementById('modalSub').textContent = svc.successSub;
+    document.getElementById('modalRef').textContent = 'TXN REF: ' + txRef + ' · ' + new Date().toLocaleTimeString();
+    document.getElementById('successModal').classList.add('show');
+  }, 2500);
+}
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('show');
+  closeForm();
+}
+
+/* ---------- TOAST ---------- */
+let toastTimer = null;
+function showToast(icon, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+/* ---------- CLOSE MODAL ON BACKDROP CLICK ---------- */
+document.getElementById('successModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
